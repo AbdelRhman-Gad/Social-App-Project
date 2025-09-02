@@ -114,7 +114,12 @@ export default function Home() {
                           <img
                             className="w-10 h-10 rounded-full"
                             src={
-                              comments[comments.length - 1].commentCreator.photo
+                              comments[
+                                comments.length - 1
+                              ].commentCreator.photo.endsWith("undefined")
+                                ? ""
+                                : comments[comments.length - 1].commentCreator
+                                    .photo
                             }
                             alt=""
                           />

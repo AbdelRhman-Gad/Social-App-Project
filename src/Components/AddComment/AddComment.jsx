@@ -5,13 +5,13 @@ import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { UserContext } from "../../Context/UserContext";
 
-export default function AddComment({ refetch, post: postId }) {
+export default function AddComment({ refetch, postId }) {
   let { user } = useContext(UserContext);
   let { register, handleSubmit, reset } = useForm({});
   async function handleAddComment(values) {
     return await axios.post(
       `https://linked-posts.routemisr.com/comments`,
-      { ...values, postId },
+      { content: values.content, post: postId },
       {
         headers: {
           token: localStorage.getItem("token"),
